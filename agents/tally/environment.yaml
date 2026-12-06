@@ -1,0 +1,6 @@
+# The container each Tally session runs in. Python only needs the standard library, so nothing is
+# installed and nothing can be reached: no package managers, no hosts, no web.
+config:
+  type: cloud
+  networking:
+    type: limited

@@ -1,0 +1,193 @@
+Evaluating settle ---------------------------------------- 100% 0:00:00
+                                                                                       Evaluation Summary: tally                                                                                       
+┌───────────────────┬──────────────────────────────────────────┬─────────────────────────────────────────┬──────────────────────────────────────┬──────────────────────────────────────────┬──────────┐
+│ Case ID           │ Inputs                                   │ Outputs                                 │ Metrics                              │ Assertions                               │ Duration │
+├───────────────────┼──────────────────────────────────────────┼─────────────────────────────────────────┼──────────────────────────────────────┼──────────────────────────────────────────┼──────────┤
+│ even_split        │ Alice paid £60 for dinner for Alice, Bob │ transfers=[Transfer(from_person='Bob',  │ requests: 8                          │ NetBalancesMatch: ✔                      │    15.0s │
+│                   │ and Cara.                                │ to_person='Alice',                      │ input_tokens: 30,136                 │ used_sandbox: ✔                          │          │
+│                   │                                          │ amount=Decimal('20')),                  │ output_tokens: 2,400                 │ LLMJudge: ✔                              │          │
+│                   │                                          │ Transfer(from_person='Cara',            │ cache_creation.input_tokens: 7,384   │   Reason: The explanation is two short,  │          │
+│                   │                                          │ to_person='Alice',                      │ cache_creation_input_tokens: 7,384   │ plain sentences about who owes whom and  │          │
+│                   │                                          │ amount=Decimal('20'))]                  │ cache_write_tokens: 7,384            │ how much, which a non-technical person   │          │
+│                   │                                          │ explanation='Alice paid more than her   │ cost: 0.0313                         │ can easily follow.                       │          │
+│                   │                                          │ share, so she is owed £40 in total. Bob │ cache_write.input_tokens: 7,384      │                                          │          │
+│                   │                                          │ and Cara each owe £20, so each pays     │ cache_read.input_tokens: 15,344      │                                          │          │
+│                   │                                          │ Alice £20 and everyone ends up even.'   │ cache_read_input_tokens: 7,672       │                                          │          │
+│                   │                                          │                                         │ cache_read_tokens: 7,672             │                                          │          │
+├───────────────────┼──────────────────────────────────────────┼─────────────────────────────────────────┼──────────────────────────────────────┼──────────────────────────────────────────┼──────────┤
+│ all_square        │ Alice paid £20 for Bob's lunch and Bob   │ transfers=[] explanation='Alice and Bob │ requests: 8                          │ NetBalancesMatch: ✔                      │    10.2s │
+│                   │ paid £20 for Alice's lunch.              │ have each paid exactly their share of   │ input_tokens: 29,986                 │ used_sandbox: ✔                          │          │
+│                   │                                          │ the costs, so nobody owes anyone        │ output_tokens: 2,598                 │ LLMJudge: ✔                              │          │
+│                   │                                          │ anything.'                              │ cache_creation.input_tokens: 3,831   │   Reason: The explanation 'Alice and Bob │          │
+│                   │                                          │                                         │ cache_creation_input_tokens: 3,831   │ have each paid exactly their share of    │          │
+│                   │                                          │                                         │ thinking_tokens: 173                 │ the costs, so nobody owes anyone         │          │
+│                   │                                          │                                         │ cache_write_tokens: 3,831            │ anything.' is a single short sentence in │          │
+│                   │                                          │                                         │ cost: 0.0237                         │ plain language that a non-technical      │          │
+│                   │                                          │                                         │ cache_write.input_tokens: 3,831      │ person could easily follow.              │          │
+│                   │                                          │                                         │ reasoning.output_tokens: 173         │                                          │          │
+│                   │                                          │                                         │ cache_read.input_tokens: 22,300      │                                          │          │
+│                   │                                          │                                         │ cache_read_input_tokens: 11,150      │                                          │          │
+│                   │                                          │                                         │ cache_read_tokens: 11,150            │                                          │          │
+├───────────────────┼──────────────────────────────────────────┼─────────────────────────────────────────┼──────────────────────────────────────┼──────────────────────────────────────────┼──────────┤
+│ missing_amount    │ Bob paid for the Uber for him and Alice; │ questions=['How much was the Uber that  │ requests: 2                          │ IsInstance: ✔                            │     3.4s │
+│                   │ Alice got dinner, £40.                   │ Bob paid for?']                         │ input_tokens: 5,276                  │ LLMJudge: ✔                              │          │
+│                   │                                          │                                         │ output_tokens: 322                   │   Reason: The output is a single plain   │          │
+│                   │                                          │                                         │ cache_creation.input_tokens: 2,634   │ question, 'How much was the Uber that    │          │
+│                   │                                          │                                         │ cache_creation_input_tokens: 2,634   │ Bob paid for?', which is very short and  │          │
+│                   │                                          │                                         │ thinking_tokens: 113                 │ easy for a non-technical person to       │          │
+│                   │                                          │                                         │ cache_write_tokens: 2,634            │ follow.                                  │          │
+│                   │                                          │                                         │ cost: 0.00820                        │                                          │          │
+│                   │                                          │                                         │ cache_write.input_tokens: 2,634      │                                          │          │
+│                   │                                          │                                         │ reasoning.output_tokens: 113         │                                          │          │
+├───────────────────┼──────────────────────────────────────────┼─────────────────────────────────────────┼──────────────────────────────────────┼──────────────────────────────────────────┼──────────┤
+│ missing_price     │ Alice got the first round, 3 pints at    │ questions=["How much did Bob's round of │ requests: 2                          │ IsInstance: ✔                            │     3.2s │
+│                   │ £4.50 each, for Alice, Bob and Cara.     │ 3 pints cost (or what was the price per │ input_tokens: 5,318                  │ LLMJudge: ✔                              │          │
+│                   │ Then Bob got another round of 3 pints.   │ pint)?"]                                │ output_tokens: 242                   │   Reason: The output is a single short   │          │
+│                   │                                          │                                         │ cache_creation.input_tokens: 51      │ question asking about the price of       │          │
+│                   │                                          │                                         │ cache_read.input_tokens: 5,208       │ pints, which is simple, short, and easy  │          │
+│                   │                                          │                                         │ cache_creation_input_tokens: 51      │ for a non-technical person to follow.    │          │
+│                   │                                          │                                         │ cache_read_input_tokens: 2,604       │                                          │          │
+│                   │                                          │                                         │ thinking_tokens: 61                  │                                          │          │
+│                   │                                          │                                         │ cache_write_tokens: 51               │                                          │          │
+│                   │                                          │                                         │ cache_read_tokens: 2,604             │                                          │          │
+│                   │                                          │                                         │ cost: 0.00161                        │                                          │          │
+│                   │                                          │                                         │ cache_write.input_tokens: 51         │                                          │          │
+│                   │                                          │                                         │ reasoning.output_tokens: 61          │                                          │          │
+├───────────────────┼──────────────────────────────────────────┼─────────────────────────────────────────┼──────────────────────────────────────┼──────────────────────────────────────────┼──────────┤
+│ payer_not_sharing │ I'm Alice. I got the concert tickets for │ transfers=[Transfer(from_person='Bob',  │ requests: 8                          │ NetBalancesMatch: ✔                      │    11.2s │
+│                   │ Bob and Cara, £45 each.                  │ to_person='Alice',                      │ input_tokens: 29,780                 │ used_sandbox: ✔                          │          │
+│                   │                                          │ amount=Decimal('45')),                  │ output_tokens: 2,810                 │ LLMJudge: ✔                              │          │
+│                   │                                          │ Transfer(from_person='Cara',            │ cache_creation.input_tokens: 1,180   │   Reason: The explanation is brief and   │          │
+│                   │                                          │ to_person='Alice',                      │ cache_read.input_tokens: 27,396      │ uses plain language about who owes what  │          │
+│                   │                                          │ amount=Decimal('45'))]                  │ cache_creation_input_tokens: 1,180   │ and why everyone ends up even, which a   │          │
+│                   │                                          │ explanation='Alice paid more than her   │ cache_read_input_tokens: 13,698      │ non-technical person could follow.       │          │
+│                   │                                          │ share, so she is owed £90 in total. Bob │ thinking_tokens: 303                 │                                          │          │
+│                   │                                          │ and Cara each owe £45, so each pays     │ cache_write_tokens: 1,180            │                                          │          │
+│                   │                                          │ Alice £45 and everyone ends up even.'   │ cache_read_tokens: 13,698            │                                          │          │
+│                   │                                          │                                         │ cost: 0.0184                         │                                          │          │
+│                   │                                          │                                         │ cache_write.input_tokens: 1,180      │                                          │          │
+│                   │                                          │                                         │ reasoning.output_tokens: 303         │                                          │          │
+├───────────────────┼──────────────────────────────────────────┼─────────────────────────────────────────┼──────────────────────────────────────┼──────────────────────────────────────────┼──────────┤
+│ pennies           │ Alice paid £10 for snacks for Alice, Bob │ transfers=[Transfer(from_person='Bob',  │ requests: 8                          │ NetBalancesMatch: ✔                      │     9.4s │
+│                   │ and Cara.                                │ to_person='Alice',                      │ input_tokens: 30,024                 │ used_sandbox: ✔                          │          │
+│                   │                                          │ amount=Decimal('3.33')),                │ output_tokens: 2,288                 │ LLMJudge: ✔                              │          │
+│                   │                                          │ Transfer(from_person='Cara',            │ cache_creation.input_tokens: 1,268   │   Reason: The explanation is brief and   │          │
+│                   │                                          │ to_person='Alice',                      │ cache_read.input_tokens: 27,464      │ plain-language, describing who owes whom │          │
+│                   │                                          │ amount=Decimal('3.33'))]                │ cache_creation_input_tokens: 1,268   │ and how much in everyday terms that a    │          │
+│                   │                                          │ explanation='Alice paid more than her   │ cache_read_input_tokens: 13,732      │ non-technical person could follow.       │          │
+│                   │                                          │ share, so she is owed £6.66 in total.   │ cache_write_tokens: 1,268            │                                          │          │
+│                   │                                          │ Bob and Cara each owe £3.33, so each of │ cache_read_tokens: 13,732            │                                          │          │
+│                   │                                          │ them pays Alice £3.33 and everyone is   │ cost: 0.0160                         │                                          │          │
+│                   │                                          │ even.'                                  │ cache_write.input_tokens: 1,268      │                                          │          │
+├───────────────────┼──────────────────────────────────────────┼─────────────────────────────────────────┼──────────────────────────────────────┼──────────────────────────────────────────┼──────────┤
+│ chain             │ Alice paid £30 for lunch for Alice and   │ transfers=[Transfer(from_person='Cara', │ requests: 8                          │ NetBalancesMatch: ✔                      │    10.2s │
+│                   │ Bob. Bob paid £30 for the cinema for Bob │ to_person='Alice',                      │ input_tokens: 29,902                 │ used_sandbox: ✔                          │          │
+│                   │ and Cara.                                │ amount=Decimal('15'))]                  │ output_tokens: 2,324                 │ LLMJudge: ✔                              │          │
+│                   │                                          │ explanation='Alice paid £15 more than   │ cache_creation.input_tokens: 1,232   │   Reason: The explanation is two short,  │          │
+│                   │                                          │ her share and Cara paid £15 less than   │ cache_read.input_tokens: 27,414      │ plain sentences about who pays whom and  │          │
+│                   │                                          │ hers, while Bob is already even. If     │ cache_creation_input_tokens: 1,232   │ why, using everyday language that a      │          │
+│                   │                                          │ Cara pays Alice £15, everyone ends up   │ cache_read_input_tokens: 13,707      │ non-technical person could easily        │          │
+│                   │                                          │ even.'                                  │ cache_write_tokens: 1,232            │ follow.                                  │          │
+│                   │                                          │                                         │ cache_read_tokens: 13,707            │                                          │          │
+│                   │                                          │                                         │ cost: 0.0161                         │                                          │          │
+│                   │                                          │                                         │ cache_write.input_tokens: 1,232      │                                          │          │
+│                   │                                          │                                         │ thinking_tokens: 46                  │                                          │          │
+│                   │                                          │                                         │ reasoning.output_tokens: 46          │                                          │          │
+├───────────────────┼──────────────────────────────────────────┼─────────────────────────────────────────┼──────────────────────────────────────┼──────────────────────────────────────────┼──────────┤
+│ readme            │ Dinner was £84, Alice paid, split        │ transfers=[Transfer(from_person='Cara', │ requests: 8                          │ NetBalancesMatch: ✔                      │    11.6s │
+│                   │ between all four of us. Bob got the taxi │ to_person='Alice',                      │ input_tokens: 30,562                 │ used_sandbox: ✔                          │          │
+│                   │ home for him and Cara, £18. Dan bought   │ amount=Decimal('30')),                  │ output_tokens: 3,078                 │ LLMJudge: ✔                              │          │
+│                   │ the wine, £30, but Cara doesn't drink.   │ Transfer(from_person='Bob',             │ cache_creation.input_tokens: 1,559   │   Reason: The explanation is two plain   │          │
+│                   │                                          │ to_person='Alice',                      │ cache_read.input_tokens: 27,420      │ sentences about who pays Alice and how   │          │
+│                   │                                          │ amount=Decimal('22.0')),                │ cache_creation_input_tokens: 1,559   │ much, which a non-technical reader can   │          │
+│                   │                                          │ Transfer(from_person='Dan',             │ cache_read_input_tokens: 13,710      │ easily follow.                           │          │
+│                   │                                          │ to_person='Alice',                      │ thinking_tokens: 292                 │                                          │          │
+│                   │                                          │ amount=Decimal('1.0'))]                 │ cache_write_tokens: 1,559            │                                          │          │
+│                   │                                          │ explanation='Alice paid more than her   │ cache_read_tokens: 13,710            │                                          │          │
+│                   │                                          │ share, so she is owed £53. Cara pays    │ cost: 0.0207                         │                                          │          │
+│                   │                                          │ her £30, Bob pays £22 and Dan pays £1,  │ cache_write.input_tokens: 1,559      │                                          │          │
+│                   │                                          │ and then everyone is even.'             │ reasoning.output_tokens: 292         │                                          │          │
+├───────────────────┼──────────────────────────────────────────┼─────────────────────────────────────────┼──────────────────────────────────────┼──────────────────────────────────────────┼──────────┤
+│ weekend           │ Weekend away: Alice paid £300 for the    │ transfers=[Transfer(from_person='Cara', │ requests: 8                          │ NetBalancesMatch: ✔                      │     9.7s │
+│                   │ cottage, Bob did the food shop for £90,  │ to_person='Alice',                      │ input_tokens: 30,354                 │ used_sandbox: ✔                          │          │
+│                   │ Cara paid £30 for petrol. Split between  │ amount=Decimal('110.00')),              │ output_tokens: 2,354                 │ LLMJudge: ✔                              │          │
+│                   │ Alice, Bob and Cara.                     │ Transfer(from_person='Bob',             │ cache_creation.input_tokens: 1,480   │   Reason: The explanation is two short   │          │
+│                   │                                          │ to_person='Alice',                      │ cache_read.input_tokens: 27,370      │ sentences using plain language (totals,  │          │
+│                   │                                          │ amount=Decimal('50.00'))]               │ cache_creation_input_tokens: 1,480   │ shares, who pays whom) that a            │          │
+│                   │                                          │ explanation="The three expenses came to │ cache_read_input_tokens: 13,685      │ non-technical person could easily        │          │
+│                   │                                          │ £420, so each person's share is £140.   │ cache_write_tokens: 1,480            │ follow.                                  │          │
+│                   │                                          │ Alice paid £300, so Cara pays her £110  │ cache_read_tokens: 13,685            │                                          │          │
+│                   │                                          │ and Bob pays her £50, and everyone ends │ cost: 0.0169                         │                                          │          │
+│                   │                                          │ up even."                               │ cache_write.input_tokens: 1,480      │                                          │          │
+├───────────────────┼──────────────────────────────────────────┼─────────────────────────────────────────┼──────────────────────────────────────┼──────────────────────────────────────────┼──────────┤
+│ road_trip         │ Alice drove: 40 litres of petrol at      │ transfers=[Transfer(from_person='Cara', │ requests: 8                          │ NetBalancesMatch: ✔                      │     9.8s │
+│                   │ £1.80 a litre. Bob got lunch, £27. Cara  │ to_person='Alice',                      │ input_tokens: 30,212                 │ used_sandbox: ✔                          │          │
+│                   │ bought 2 bottles of wine at £7.50 each.  │ amount=Decimal('23.00')),               │ output_tokens: 2,602                 │ LLMJudge: ✔                              │          │
+│                   │ Split everything between Alice, Bob and  │ Transfer(from_person='Bob',             │ cache_creation.input_tokens: 1,340   │   Reason: The explanation is two short   │          │
+│                   │ Cara.                                    │ to_person='Alice',                      │ cache_read.input_tokens: 27,508      │ plain sentences about who pays whom and  │          │
+│                   │                                          │ amount=Decimal('11.00'))]               │ cache_creation_input_tokens: 1,340   │ how much, which a non-technical person   │          │
+│                   │                                          │ explanation='Alice paid more than her   │ cache_read_input_tokens: 13,754      │ could easily follow.                     │          │
+│                   │                                          │ share, so she is owed £34.00 in total.  │ cache_write_tokens: 1,340            │                                          │          │
+│                   │                                          │ Cara pays Alice £23.00 and Bob pays     │ cache_read_tokens: 13,754            │                                          │          │
+│                   │                                          │ Alice £11.00, and then everyone is      │ cost: 0.0178                         │                                          │          │
+│                   │                                          │ even.'                                  │ cache_write.input_tokens: 1,340      │                                          │          │
+├───────────────────┼──────────────────────────────────────────┼─────────────────────────────────────────┼──────────────────────────────────────┼──────────────────────────────────────────┼──────────┤
+│ uneven_round      │ Hattie got 6 shots for £12. Hattie and   │ transfers=[Transfer(from_person='Eve',  │ requests: 8                          │ NetBalancesMatch: ✔                      │     9.7s │
+│                   │ Eve had 2 each, Colin and Ben had 1      │ to_person='Hattie',                     │ input_tokens: 30,110                 │ used_sandbox: ✔                          │          │
+│                   │ each.                                    │ amount=Decimal('4')),                   │ output_tokens: 2,488                 │ LLMJudge: ✔                              │          │
+│                   │                                          │ Transfer(from_person='Colin',           │ cache_creation.input_tokens: 1,300   │   Reason: The explanation is two short,  │          │
+│                   │                                          │ to_person='Hattie',                     │ cache_read.input_tokens: 27,486      │ plain sentences about who pays whom and  │          │
+│                   │                                          │ amount=Decimal('2')),                   │ cache_creation_input_tokens: 1,300   │ how much, which a non-technical person   │          │
+│                   │                                          │ Transfer(from_person='Ben',             │ cache_read_input_tokens: 13,743      │ could easily follow.                     │          │
+│                   │                                          │ to_person='Hattie',                     │ cache_write_tokens: 1,300            │                                          │          │
+│                   │                                          │ amount=Decimal('2'))]                   │ cache_read_tokens: 13,743            │                                          │          │
+│                   │                                          │ explanation='Hattie paid more than her  │ cost: 0.0171                         │                                          │          │
+│                   │                                          │ share, so she is owed £8 in total. Eve  │ cache_write.input_tokens: 1,300      │                                          │          │
+│                   │                                          │ pays her £4, and Colin and Ben each pay │                                      │                                          │          │
+│                   │                                          │ her £2.'                                │                                      │                                          │          │
+├───────────────────┼──────────────────────────────────────────┼─────────────────────────────────────────┼──────────────────────────────────────┼──────────────────────────────────────────┼──────────┤
+│ petrol_legs       │ I'm Dave. I drove us there and back and  │ transfers=[Transfer(from_person='Cara', │ requests: 8                          │ NetBalancesMatch: ✔                      │    14.6s │
+│                   │ the petrol was £80. Alice and Bob got    │ to_person='Dave',                       │ input_tokens: 30,174                 │ used_sandbox: ✔                          │          │
+│                   │ the train there and only came back with  │ amount=Decimal('30')),                  │ output_tokens: 3,416                 │ LLMJudge: ✔                              │          │
+│                   │ me and Cara.                             │ Transfer(from_person='Alice',           │ cache_creation.input_tokens: 1,365   │   Reason: The explanation is two short   │          │
+│                   │                                          │ to_person='Dave',                       │ cache_read.input_tokens: 27,420      │ plain-language sentences about who pays  │          │
+│                   │                                          │ amount=Decimal('10')),                  │ cache_creation_input_tokens: 1,365   │ Dave and how much, which a non-technical │          │
+│                   │                                          │ Transfer(from_person='Bob',             │ cache_read_input_tokens: 13,710      │ person could easily follow.              │          │
+│                   │                                          │ to_person='Dave',                       │ thinking_tokens: 422                 │                                          │          │
+│                   │                                          │ amount=Decimal('10'))]                  │ cache_write_tokens: 1,365            │                                          │          │
+│                   │                                          │ explanation='Dave paid more than his    │ cache_read_tokens: 13,710            │                                          │          │
+│                   │                                          │ share, so he is owed £50 in total. Cara │ cost: 0.0219                         │                                          │          │
+│                   │                                          │ pays him £30, and Alice and Bob each    │ cache_write.input_tokens: 1,365      │                                          │          │
+│                   │                                          │ pay him £10, and then everyone is       │ reasoning.output_tokens: 422         │                                          │          │
+│                   │                                          │ even.'                                  │                                      │                                          │          │
+├───────────────────┼──────────────────────────────────────────┼─────────────────────────────────────────┼──────────────────────────────────────┼──────────────────────────────────────────┼──────────┤
+│ whatsapp          │ ok so friday Dan got pizzas, 36 quid,    │ transfers=[Transfer(from_person='Priya' │ requests: 8                          │ NetBalancesMatch: ✔                      │    11.6s │
+│                   │ for me him and Erin. Erin covered drinks │ , to_person='Dan',                      │ input_tokens: 30,440                 │ used_sandbox: ✔                          │          │
+│                   │ £24.60 just her and Dan. sat I paid      │ amount=Decimal('6.00')),                │ output_tokens: 3,042                 │ LLMJudge: ✔                              │          │
+│                   │ parking 9.00 for all 3 of us - Priya     │ Transfer(from_person='Erin',            │ cache_creation.input_tokens: 1,478   │   Reason: The explanation is two short   │          │
+│                   │                                          │ to_person='Dan',                        │ cache_read.input_tokens: 27,460      │ plain sentences about who pays Dan and   │          │
+│                   │                                          │ amount=Decimal('2.70'))]                │ cache_creation_input_tokens: 1,478   │ that everyone ends up even, which a      │          │
+│                   │                                          │ explanation='Dan paid more than his     │ cache_read_input_tokens: 13,730      │ non-technical person could easily        │          │
+│                   │                                          │ share, so Priya pays Dan £6.00 and Erin │ thinking_tokens: 289                 │ follow.                                  │          │
+│                   │                                          │ pays Dan £2.70. After that, everyone is │ cache_write_tokens: 1,478            │                                          │          │
+│                   │                                          │ even.'                                  │ cache_read_tokens: 13,730            │                                          │          │
+│                   │                                          │                                         │ cost: 0.0203                         │                                          │          │
+│                   │                                          │                                         │ cache_write.input_tokens: 1,478      │                                          │          │
+│                   │                                          │                                         │ reasoning.output_tokens: 289         │                                          │          │
+├───────────────────┼──────────────────────────────────────────┼─────────────────────────────────────────┼──────────────────────────────────────┼──────────────────────────────────────────┼──────────┤
+│ Averages          │                                          │                                         │ requests: 7.08                       │ 100.0% ✔                                 │    10.0s │
+│                   │                                          │                                         │ input_tokens: 26,328.8               │                                          │          │
+│                   │                                          │                                         │ output_tokens: 2,304.9               │                                          │          │
+│                   │                                          │                                         │ cache_creation.input_tokens: 2,007.8 │                                          │          │
+│                   │                                          │                                         │ cache_creation_input_tokens: 2,007.8 │                                          │          │
+│                   │                                          │                                         │ cache_write_tokens: 2,007.8          │                                          │          │
+│                   │                                          │                                         │ cost: 0.0177                         │                                          │          │
+│                   │                                          │                                         │ cache_write.input_tokens: 2,007.8    │                                          │          │
+│                   │                                          │                                         │ cache_read.input_tokens: 24,149.2    │                                          │          │
+│                   │                                          │                                         │ cache_read_input_tokens: 12,074.6    │                                          │          │
+│                   │                                          │                                         │ cache_read_tokens: 12,074.6          │                                          │          │
+│                   │                                          │                                         │ thinking_tokens: 212.4               │                                          │          │
+│                   │                                          │                                         │ reasoning.output_tokens: 212.4       │                                          │          │
+└───────────────────┴──────────────────────────────────────────┴─────────────────────────────────────────┴──────────────────────────────────────┴──────────────────────────────────────────┴──────────┘
+
+PASSED: all 13 cases
