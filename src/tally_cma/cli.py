@@ -9,6 +9,8 @@
 import argparse
 import sys
 
+import logfire
+
 from tally_cma.client import Conversation, Turn
 
 
@@ -31,6 +33,9 @@ def _summary(convo: Conversation, turn: Turn) -> None:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
+    # Sends the client's spans when LOGFIRE_TOKEN is set. Point the platform's trace export at the same
+    # project and each turn is one trace: client, SDK calls and the agent's own spans.
+    logfire.configure(service_name="tally-cma", send_to_logfire="if-token-present", console=False)
     parser = argparse.ArgumentParser(prog="tally-cma")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("chat")

@@ -21,13 +21,18 @@ from pathlib import Path
 from typing import Any
 
 import anthropic
+from opentelemetry import trace
 from pydantic import ValidationError
 
 from tally_cma.models import Ledger, NeedsClarification, Settlement
 
 LOCK_FILE = Path(__file__).resolve().parents[2] / "claude-lock.json"
 MAX_REJECTIONS = 3  # per tool per turn, like Tally's output retries
-BUDGET_CENTS = "50"  # hard cap per session, enforced by the platform
+BUDGET_CENTS = "50"  # checked between model requests, so one in-flight request can take it slightly over
+
+# One span per turn. The SDK sends its context as `traceparent` with every request, so the platform's
+# spans for the turn (model requests, bash, the custom tool calls) nest under it, next to the validators.
+tracer = trace.get_tracer("tally_cma")
 
 
 def lock_ids() -> tuple[dict[str, Any], str]:
@@ -102,7 +107,10 @@ class Conversation:
     def send(self, text: str, on_text: Callable[[str], None] = lambda _: None) -> Turn:
         """Send a message and run the turn to the end, answering tool calls on the way."""
         self._user_texts.append(text)
-        with self.client.beta.sessions.events.stream(session_id=self.session_id) as stream:
+        with (
+            tracer.start_as_current_span("tally turn", attributes={"anthropic.session.id": self.session_id}),
+            self.client.beta.sessions.events.stream(session_id=self.session_id) as stream,
+        ):
             sent = self.client.beta.sessions.events.send(
                 session_id=self.session_id,
                 events=[{"type": "user.message", "content": [{"type": "text", "text": text}]}],
@@ -113,7 +121,10 @@ class Conversation:
     def resume(self, on_text: Callable[[str], None] = lambda _: None) -> Turn:
         """Reconnect to a session mid-turn: rebuild state from its history, answer anything
         still waiting on us, then follow the live stream until the turn ends."""
-        with self.client.beta.sessions.events.stream(session_id=self.session_id) as stream:
+        with (
+            tracer.start_as_current_span("tally resume", attributes={"anthropic.session.id": self.session_id}),
+            self.client.beta.sessions.events.stream(session_id=self.session_id) as stream,
+        ):
             history = list(self.client.beta.sessions.events.list(session_id=self.session_id))
             turn = Turn()
             for event in history:  # first pass: what's already answered
@@ -196,6 +207,12 @@ class Conversation:
     # Tally's validators, now on the client side
 
     def _check(self, name: str, data: dict[str, Any], turn: Turn) -> str:
+        with tracer.start_as_current_span(f"validate {name}") as span:
+            result = self._validate(name, data, turn)
+            span.set_attribute("tally.result", result)
+            return result
+
+    def _validate(self, name: str, data: dict[str, Any], turn: Turn) -> str:
         if sum(r.startswith(name) for r in turn.rejections) >= MAX_REJECTIONS:
             return f"Rejected {MAX_REJECTIONS} times. Stop, and tell the user you couldn't settle this reliably."
         try:
