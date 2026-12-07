@@ -1,8 +1,10 @@
 # Tally on Claude Managed Agents
 
-Tally, the bill splitter from *Rolling your own agent*, rebuilt at the other end of the scale: Anthropic
+Tally, the bill splitter from [Rolling your own agent](https://spencerclark.dev/blog/roll-your-own-agent/), rebuilt at the other end of the scale: Anthropic
 runs the agent loop, the sessions, the container the agent's code runs in, and the model. This repo holds
 the config and a thin client.
+
+The write-up is [Your agent, their infrastructure](https://spencerclark.dev/blog/your-agent-their-infrastructure/).
 
 ```
 agents/tally/agent.md          the agent: model, tools, tool schemas, system prompt
